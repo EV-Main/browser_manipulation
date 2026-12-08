@@ -4,7 +4,7 @@ use std::{
 	sync::Mutex,
 };
 
-use playwright_rs::{BrowserContext, BrowserContextOptions, LaunchOptions, Playwright};
+use playwright_rs::{BrowserContext, BrowserContextOptions, LaunchOptions, Playwright, protocol::ProxySettings};
 
 use crate::{Artifacts, Error, ErrorKind, Motion, Tab};
 
@@ -18,6 +18,8 @@ pub enum Launch {
 		viewport: Option<Viewport>,
 		/// Chromium switches, after the driver's own. A `--disable-features=`/`--enable-features=` here extends the driver's.
 		args: Vec<String>,
+		/// `None`: the host's own address.
+		proxy: Option<ProxySettings>,
 	},
 	/// Someone else's running Chrome, by its CDP endpoint. Closing only disconnects.
 	Attach { cdp: String },
@@ -55,11 +57,16 @@ impl<M: Motion> Browser<M> {
 				headless,
 				viewport,
 				args,
+				proxy,
 			} => {
 				let options = BrowserContextOptions::builder()
 					.headless(headless)
 					.executable_path(executable.display().to_string())
 					.args(with_driver_features(args)?);
+				let options = match proxy {
+					Some(p) => options.proxy(p),
+					None => options,
+				};
 				let options = match headless {
 					true => options.user_agent(headed_ua(&playwright, &profile, &executable).await?),
 					false => options,

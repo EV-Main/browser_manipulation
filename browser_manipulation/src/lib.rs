@@ -9,5 +9,5 @@ pub use browser::{Browser, Launch, Viewport};
 pub use capture::{Artifacts, Capture};
 pub use error::{Error, ErrorKind};
 pub use motion::{Act, Key, Keys, Motion, Noise, Point, Rect, Robot};
-pub use playwright_rs::Cookie;
+pub use playwright_rs::{Cookie, protocol::ProxySettings};
 pub use tab::{ElementShot, Geometry, Request, Response, Tab};

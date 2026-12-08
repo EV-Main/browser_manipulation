@@ -23,6 +23,7 @@ async fn main() {
 			device_scale_factor: 1.,
 		}),
 		args: vec![],
+		proxy: None,
 	};
 	let browser = Browser::launch(launch, Robot, None).await.unwrap();
 	let mut tab = browser.tab().await.unwrap();
