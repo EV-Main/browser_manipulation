@@ -20,6 +20,8 @@ pub enum Launch {
 		args: Vec<String>,
 		/// `None`: the host's own address.
 		proxy: Option<ProxySettings>,
+		/// `None`: the executable's own, headed (a headless one's is read off it once).
+		user_agent: Option<String>,
 	},
 	/// Someone else's running Chrome, by its CDP endpoint. Closing only disconnects.
 	Attach { cdp: String },
@@ -58,6 +60,7 @@ impl<M: Motion> Browser<M> {
 				viewport,
 				args,
 				proxy,
+				user_agent,
 			} => {
 				let options = BrowserContextOptions::builder()
 					.headless(headless)
@@ -67,9 +70,10 @@ impl<M: Motion> Browser<M> {
 					Some(p) => options.proxy(p),
 					None => options,
 				};
-				let options = match headless {
-					true => options.user_agent(headed_ua(&playwright, &profile, &executable).await?),
-					false => options,
+				let options = match (user_agent, headless) {
+					(Some(ua), _) => options.user_agent(ua),
+					(None, true) => options.user_agent(headed_ua(&playwright, &profile, &executable).await?),
+					(None, false) => options,
 				};
 				let options = match viewport {
 					Some(Viewport { width, height, device_scale_factor }) => options.viewport(playwright_rs::Viewport { width, height }).device_scale_factor(device_scale_factor),

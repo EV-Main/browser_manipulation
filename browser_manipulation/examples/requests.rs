@@ -24,6 +24,7 @@ async fn main() {
 		}),
 		args: vec![],
 		proxy: None,
+		user_agent: None,
 	};
 	let browser = Browser::launch(launch, Robot, None).await.unwrap();
 	let mut tab = browser.tab().await.unwrap();

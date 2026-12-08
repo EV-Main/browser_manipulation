@@ -4,7 +4,7 @@ One framework crate every browser-driving consumer goes through. It speaks the P
 ```
 consumer ──▶ Browser<M: Motion> ──tab()──▶ Tab<'_, M> ──every action──┐
    │            │ launch(Launch, M, Option<Artifacts>)                  ▼
-   │            │ Launch::Owned{profile,executable,headless,viewport,args,proxy} M: pause → path/keys/wheel → playwright-rs
+   │            │ Launch::Owned{profile,executable,headless,viewport,args,proxy,user_agent} M: pause → path/keys/wheel → playwright-rs
    │            │ Launch::Attach{cdp}   (someone else's Chrome)          │ Err
    │            └ ProfileLock                                            ▼
    │                                                              capture: full PNG(+tEXt) + HTML → Artifacts

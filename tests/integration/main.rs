@@ -96,6 +96,7 @@ async fn launch_with<M: Motion>(profile: &Path, device_scale_factor: f64, args: 
 		}),
 		args,
 		proxy: None,
+		user_agent: None,
 	};
 	Browser::launch(launch, motion, artifacts).await
 }
